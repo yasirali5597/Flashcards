@@ -1,0 +1,150 @@
+import React, { useState } from "react";
+
+const Terms = () => {
+  const [cards, setCards] = useState([]);
+  const [term, setTerm] = useState("");
+  const [definition, setDefinition] = useState("");
+  const [image, setImage] = useState(null);
+
+  const handleAddMore = () => {
+    if (cards.length >= 5) {
+      alert("You can add a maximum of 5 terms.");
+      return;
+    }
+
+    if (!term || !definition) {
+      alert("Please enter Term and Definition.");
+      return;
+    }
+
+    const newCard = {
+      term,
+      definition,
+      image,
+    };
+
+    setCards([...cards, newCard]);
+
+    // Clear inputs
+    setTerm("");
+    setDefinition("");
+    setImage(null);
+
+    // Clear file input
+    document.getElementById("imageInput").value = "";
+  };
+
+  return (
+    <div className="p-8 bg-red-50 h-screen">
+      {/* Input Section */}
+      <div className="bg-white border-2 rounded-lg p-6">
+        {/* Added Terms */}
+        <div className="space-y-4 mb-6  ">
+          {cards.map((card, index) => (
+            <div
+              key={index}
+              className="flex  border rounded-lg p-4 bg-gray-50"
+            >
+              <div className="flex justify-between gap-1 gap-14">
+                <div className="flex flex-col  ">
+                  <label className="text-xs text-gray-400 ">Term:</label>
+                  <h2 className=" border text-xs border-gray-300  mt-3 w-30 h-5 p-0.5">
+                    {card.term}
+                  </h2>
+                </div>
+                <div className="flex flex-col gap-4   ">
+                  <label className="text-xs text-gray-400">
+                    Enter Definition:
+                  </label>
+
+                  <p className="text-gray-600 border border-gray-300 text-xs p-1 w-1/2  mt-3">
+                    {card.definition}
+                  </p>
+                </div>
+                             <div className="flex items-center justify-center mr-4">
+              {card.image && (
+                <img
+                  src={URL.createObjectURL(card.image)}
+                  alt=""
+                  className="w-20 h-20 object-cover rounded ml-10 items-center"
+                />
+              )}
+
+              </div>
+              </div>
+
+ 
+            </div>
+          ))}
+
+
+          
+        </div>
+
+        <div className="border border-blue-300 my-4"></div>
+
+        <div className="flex gap-6 flex-wrap">
+          {/* Term */}
+          <div className="flex flex-col gap-2">
+            <label className="font-bold">
+              Enter Terms <span className="text-red-500">*</span>
+            </label>
+
+            <input
+              type="text"
+              placeholder="Terms"
+              value={term}
+              onChange={(e) => setTerm(e.target.value)}
+              className="border rounded p-2 w-60"
+            />
+          </div>
+
+          {/* Definition */}
+          <div className="flex flex-col gap-2">
+            <label className="font-bold">
+              Enter Definitions <span className="text-red-500">*</span>
+            </label>
+
+            <input
+              type="text"
+              placeholder="Definitions"
+              value={definition}
+              onChange={(e) => setDefinition(e.target.value)}
+              className="border rounded p-2 w-60"
+            />
+          </div>
+
+          {/* Image */}
+          <div className="flex flex-col gap-2">
+            <label className="font-bold">Upload Image</label>
+
+            <input
+              id="imageInput"
+              type="file"
+              accept="image/*"
+              onChange={(e) => setImage(e.target.files[0])}
+            />
+          </div>
+        </div>
+
+        {/* Add More */}
+        <button
+          onClick={handleAddMore}
+          className="text-blue-600 font-bold mt-6"
+        >
+          + Add More
+        </button>
+      </div>
+
+      {/* Create Button */}
+      <div className="flex justify-center mt-10">
+        <button className="bg-red-500 hover:bg-red-600 text-white px-6 py-2 rounded">
+          Create
+        </button>
+      </div>
+    </div>
+  );
+};
+
+export default Terms;  
+ise thora thik karon 
