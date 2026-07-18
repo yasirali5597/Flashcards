@@ -1,10 +1,96 @@
 import React, { useState } from "react";
+import MyFlashCards from "../Pages/MyFlashCards";
+import imageCompression  from "browser-image-compression"
+import { AiTwotoneDelete } from "react-icons/ai";
+import { FaRegEdit } from "react-icons/fa";
 
-const Terms = () => {
+
+
+
+// const Terms = ({ createGroup, AddDescription }) => {
+
+  const Terms = ({
+  createGroup,
+  AddDescription,
+  setFlashCardData,
+  setActiveTab,
+  groupImage,
+}) => {
   const [cards, setCards] = useState([]);
   const [term, setTerm] = useState("");
   const [definition, setDefinition] = useState("");
   const [image, setImage] = useState(null);
+
+
+  const handleImageChange = async (e) => {
+    const file = e.target.files[0];
+    console.log(e);
+    if(!file) return;
+    const options = {
+      maxSizeMB:0.2, 
+      maxWidthOrHeight:200,
+      useWebWorker: true,
+    }
+    const compressedFile = await imageCompression(file, options); 
+    
+    const reader = new FileReader();
+   reader.onloadend = () => {
+  setImage(reader.result); 
+};
+    reader.readAsDataURL(compressedFile);
+  }
+
+  //  const [flashCardData, setFlashCardData] = useState(null);
+
+     const createCardsfunction = () => {
+
+        console.log("Group Image :", groupImage);
+
+
+    if (!createGroup || !AddDescription) {
+      alert("Please fill all required fields");
+      return;
+    }
+
+    if (cards.length === 0) {
+      alert("Please add at least one term and definition");
+      return;
+    }
+
+    const data = {
+      createGroup,
+      AddDescription,
+      // image:groupImage,  // this is better for show the img
+      cards,
+      groupImage,
+    };
+    // alert(" Cards  Created Successfully ")
+    setFlashCardData((prev) => [...prev , data]);
+    setActiveTab("myFlashCards");
+  };
+
+  //   const [createGroup, setCreateGroup] = useState("");
+  // const [AddDescription, setAddDescription] = useState("");
+
+  // const createCardsfunction = () => {
+  //   if (!createGroup || !AddDescription) {
+  //     alert("Please fill all required fields");
+  //     return;
+  //   }
+
+  //   if (cards.length === 0) {
+  //     alert("Please add at least one term and definition");
+  //     return;
+  //   }
+
+  //   const flashCardData = {
+  //     createGroup,
+  //     AddDescription,
+  //     cards,
+  //   };
+
+  //   console.log(flashCardData);
+  // };
 
   const handleAddMore = () => {
     if (cards.length >= 5) {
@@ -34,20 +120,32 @@ const Terms = () => {
     document.getElementById("imageInput").value = "";
   };
 
+  const DeleteTerms=(index)=>{
+    // alert("this is deleted by yasir Ali")
+    const confirmDelete = window.confirm(
+      "Are you sure you want to delete this terms"
+    ); 
+    if(!confirmDelete) return;
+    setCards((prevCards) => prevCards.filter((_, i) => i !== index));
+
+    alert("Term deleted successfully!");
+
+  }
+
   return (
-    <div className="p-8 bg-red-50 h-screen">
-      {/* Input Section */}
+    <div className=" mb-5 bg-red-50 h-screen">
+     
       <div className="bg-white border-2 rounded-lg p-6">
-        {/* Added Terms */}
+       
         <div className="space-y-4 mb-6  ">
           {cards.map((card, index) => (
             <div
               key={index}
               className="flex justify-between items-center w-full border rounded-lg p-5 bg-gray-50"
             >
-              {/* Left Side */}
+             
               <div className="flex gap-10 flex-1">
-                {/* Term */}
+                
                 <div className="flex flex-col">
                   <label className="text-xs text-gray-400 mb-2">Term</label>
 
@@ -63,22 +161,35 @@ const Terms = () => {
                   </label>
 
                   <div className="border border-gray-300 rounded p-2 min-h-[90px] text-sm">
-                    {card.definition}
+                    {card.definition}    
                   </div>
                 </div>
               </div>
 
-              {/* Right Side Image */}
+             
               <div className="w-28 flex justify-center items-center ml-6">
+                  {/* <p>terms in this codes </p> */}
                 {card.image ? (
+                  <div className="flex items-center gap-4">
                   <img
-                    src={URL.createObjectURL(card.image)}
+                    src={card.image}
                     alt=""
-                    className="w-20 h-20 rounded object-cover"
+                    className="w-20 h-20 rounded-xl object-cover"
                   />
+
+                  <div className="flex flex-col gap-3">
+                    <AiTwotoneDelete
+                     onClick={() => DeleteTerms(index)}
+                     className="text-xl text-red-500 cursor-pointer hover:text-red-700" />
+                    <FaRegEdit className="text-xl text-blue-500 cursor-pointer hover:text-blue-700" />
+                  </div>
+                </div>
+                  
+
+
                 ) : (
                   <div className="w-20 h-20 border rounded flex items-center justify-center text-gray-400 text-xs">
-                    No Image
+                    No Image1
                   </div>
                 )}
               </div>
@@ -89,7 +200,7 @@ const Terms = () => {
         <div className="border border-blue-300 my-4"></div>
 
         <div className="flex gap-6 flex-wrap">
-          {/* Term */}
+         
           <div className="flex flex-col gap-2">
             <label className="font-bold">
               Enter Terms <span className="text-red-500">*</span>
@@ -104,7 +215,7 @@ const Terms = () => {
             />
           </div>
 
-          {/* Definition */}
+         
           <div className="flex flex-col gap-2">
             <label className="font-bold">
               Enter Definitions <span className="text-red-500">*</span>
@@ -127,7 +238,8 @@ const Terms = () => {
               id="imageInput"
               type="file"
               accept="image/*"
-              onChange={(e) => setImage(e.target.files[0])}
+              // onChange={(e) => setImage(e.target.files[0])}
+               onChange={handleImageChange}
             />
           </div>
         </div>
@@ -143,7 +255,10 @@ const Terms = () => {
 
       {/* Create Button */}
       <div className="flex justify-center mt-10">
-        <button className="bg-red-500 hover:bg-red-600 text-white px-6 py-2 rounded">
+        <button
+          onClick={createCardsfunction}
+          className="bg-red-500 hover:bg-red-600 text-white px-6 py-2 rounded"
+        >
           Create
         </button>
       </div>
@@ -152,9 +267,3 @@ const Terms = () => {
 };
 
 export default Terms;
-
-
-
-
-
-

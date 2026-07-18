@@ -7,26 +7,34 @@ import { Route } from "react-router-dom";
 import CreateFlashCard from "./Pages/CreateFlashCard";
 import MyFlashCards from "./Pages/MyFlashCards";
 // import flashCardsDetails from "./Pages/flashCardsDetails";
+import FlashCardsDetails from "./Pages/FlashCardsDetails";
 import Navbar from "./components/Navbar";
 import { Routes } from "react-router-dom";
 
 function App() {
-  const [count, setCount] = useState(0);
 
-  return <>
+  const [flashCardData, setFlashCardData] = useState(() => {
+    return JSON.parse(localStorage.getItem("flashCards")) || []
+  })
+
+  return( 
+  <>
 
     <Navbar/>
 
     <Routes>
-    <Route path="/create" element={<CreateFlashCard/>}/>
-    <Route path="/my-FlashCards" element={<MyFlashCards/>}/>
-    <Route path="/flashcards-Details" element={<flashCardsDetails/>}/>
+    <Route path="/" element={<CreateFlashCard/>}/>
+    <Route path="/my-FlashCards" element={<MyFlashCards flashCardData={flashCardData}/>}/>
+    <Route path="/flashcards-details" element={<FlashCardsDetails/>}/>
 
 
 
 
     </Routes>
-  </>;
+  </>
+
+  )
 }
 
 export default App;
+
