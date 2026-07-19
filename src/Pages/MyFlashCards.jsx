@@ -117,7 +117,7 @@ const MyFlashCards = ({ flashCardData = [] }) => {
   // console.log(flashCardData[0]?.groupImage);
 
   return (
-    <div className=" p-14 border border-red-700 ">
+    <div className=" p-14 border bg-red-50 ">
       <h1 className="text-2xl font-bold mb-6 border-b border-blue-600 pb-2">
         My FlashCards
       </h1>
@@ -148,6 +148,7 @@ const MyFlashCards = ({ flashCardData = [] }) => {
                   <h2 className="text-lg font-bold text-gray-800">
                     {group.createGroup}
                   </h2>
+                  <p className="text-gray-500 text-xs">{group.cards.length} Cards</p>
 
                   
                 </div>
