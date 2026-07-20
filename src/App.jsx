@@ -22,6 +22,7 @@ function App() {
     <Navbar/>
 
     <Routes>
+
     <Route path="/" element={<CreateFlashCard/>}/>
     <Route path="/my-FlashCards" element={<MyFlashCards flashCardData={flashCardData}/>}/>
     <Route path="/flashcards-details" element={<FlashCardsDetails/>}/>
