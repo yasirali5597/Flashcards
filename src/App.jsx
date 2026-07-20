@@ -7,7 +7,7 @@ import { Route } from "react-router-dom";
 import CreateFlashCard from "./Pages/CreateFlashCard";
 import MyFlashCards from "./Pages/MyFlashCards";
 // import FlashCardsDetails from "./Pages/FlashCardsDetails";
-import FlashCardsDetails from "./Pages/FlashCardsDetaiils";
+import FlashCardsDetails from "./Pages/flashCardsDetails";
 import Navbar from "./components/Navbar";
 import { Routes } from "react-router-dom";
 
