@@ -6,7 +6,8 @@ import "./App.css";
 import { Route } from "react-router-dom";
 import CreateFlashCard from "./Pages/CreateFlashCard";
 import MyFlashCards from "./Pages/MyFlashCards";
-import FlashCardsDetails from "./Pages/FlashCardsDetails";
+// import FlashCardsDetails from "./Pages/FlashCardsDetails";
+import FlashCardsDetails from "./Pages/FlashCardsDetaiils";
 import Navbar from "./components/Navbar";
 import { Routes } from "react-router-dom";
 
