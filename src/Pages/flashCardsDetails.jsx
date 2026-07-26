@@ -223,13 +223,13 @@ const FlashCardsDetails = () => {
                       <WhatsappIcon size={40} round />
                     </WhatsappShareButton>
 
-                    {/* <TwitterShareButton url={shareUrl}> */}
+                    <TwitterShareButton url={shareUrl}>
                     <TwitterIcon size={40} round />
-                    {/* </TwitterShareButton> */}
+                    </TwitterShareButton>
 
-                    {/* <EmailShareButton url={shareUrl}> */}
+                    <EmailShareButton url={shareUrl}>
                     <EmailIcon size={40} round />
-                    {/* </EmailShareButton> */}
+                    </EmailShareButton>
                   </div>
                 </div>
 

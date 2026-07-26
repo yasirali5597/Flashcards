@@ -418,7 +418,7 @@ const DeleteTerms = async(index) => {
           <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 sm:gap-4 mt-6">
             <button
               type="submit"
-              className=" hover:bg-blue-700  font-bold px-5 py-2 rounded"
+              className=" hover:bg-blue-700 hover:text-white font-bold px-5 py-2 rounded"
             >
               {editIndex !== null ? "Update Term" : "+ Add More"}
             </button>
