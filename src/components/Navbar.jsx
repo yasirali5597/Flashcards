@@ -9,18 +9,31 @@ const Navbar = () => {
         FlashCard
       </h1>{" "}
       <div className="text-lg font-semibold flex gap-4 underline underline-offset-4">
-        <NavLink 
-        to="/"
-        className={({ isActive}) => 
-        isActive?"text-blue-600":"text-white"}>Create Flashcard</NavLink>
-        <NavLink to="/my-FlashCards"
-        className={({ isActive}) =>
-        isActive?"text-blue-600":"text-white"}
-        >My Flashcards</NavLink>
-        <NavLink to="/flashcards-details"
-        className={({ isActive}) => 
-        isActive?"text-blue-600":"text-white"}
-        > Flashcards Details </NavLink>
+        <NavLink
+          to="/"
+          className={({ isActive }) =>
+            isActive ? "text-blue-600" : "text-white"
+          }
+        >
+          Create Flashcard
+        </NavLink>
+        <NavLink
+          to="/my-FlashCards"
+          className={({ isActive }) =>
+            isActive ? "text-blue-600" : "text-white"
+          }
+        >
+          My Flashcards
+        </NavLink>
+        <NavLink
+          to="/flashcards-details"
+          className={({ isActive }) =>
+            isActive ? "text-blue-600" : "text-white"
+          }
+        >
+          {" "}
+          Flashcards Details{" "}
+        </NavLink>
       </div>
     </div>
     // </div>

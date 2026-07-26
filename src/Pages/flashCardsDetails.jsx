@@ -29,6 +29,7 @@ const FlashCardsDetails = () => {
   const group = state?.group;
   const componentRef = useRef();
   const inputRef = useRef(null);
+  const [copied, setCopied] = useState(false);
 
   const [open, setOpen] = useState(false);
   const hasShownAlert = useRef(false);
@@ -38,9 +39,13 @@ const FlashCardsDetails = () => {
   useEffect(() => {
     if (!group && !hasShownAlert.current) {
       hasShownAlert.current = true;
-      alert("Go to My FlashCards and click View Cards");
+      // alert("Go to My FlashCards and click View Cards");
     }
   }, [group]);
+
+  setTimeout(() => {
+    setCopied(false);
+  }, 2000);
 
   if (!group) {
     return (
@@ -60,7 +65,7 @@ const FlashCardsDetails = () => {
   const handleShare = async () => {
     try {
       await navigator.clipboard.writeText(window.location.href);
-      alert("Link copied to clipboard!");
+      // alert("Link copied to clipboard!");
     } catch (err) {
       console.log(err);
     }
@@ -83,18 +88,20 @@ const FlashCardsDetails = () => {
   };
 
   const handleCopyClick = async () => {
-  // if (!inputRef.current) return;
+    // if (!inputRef.current) return;
 
-  // inputRef.current.focus();
-  // inputRef.current.setSelectionRange(0, inputRef.current.value.length);
+    // inputRef.current.focus();
+    // inputRef.current.setSelectionRange(0, inputRef.current.value.length);
+    navigator.clipboard.writeText("Copy URL");
+    setCopied(true);
 
-  try {
-    await navigator.clipboard.writeText(inputRef.current.value);
-    alert("Copied!");
-  } catch (err) {
-    console.log(err);
-  }
-};
+    try {
+      await navigator.clipboard.writeText(inputRef.current.value);
+      // alert("Copied!");
+    } catch (err) {
+      console.log(err);
+    }
+  };
 
   return (
     <div className=" min-h-screen bg-red-50">
@@ -159,46 +166,80 @@ const FlashCardsDetails = () => {
 
                   <h2 className="text-lg font-semibold mb-4 ">Share</h2>
 
-                  <div className="flex">
-                   <input
-  ref={inputRef}
-  type="text"
-  value={shareUrl}
-  readOnly
-  className="w-full text-sm border-2 border-dashed p-2 rounded mb-4"
-/>
+                  <div className="flex items-center gap-3">
+                    {/* <input
+                      ref={inputRef}
+                      type="text"
+                      value={shareUrl}
+                      readOnly
+                      className="flex-1 text-sm border-2 border-dashed border-gray-300 rounded-lg px-3 py-2 focus:outline-none"
+                    /> */}
 
-<TbCopyCheck
-  onClick={handleCopyClick}
-  className="text-xl ml-2 mt-2 cursor-pointer"
-/>
-                    <CiShare2 className="text-xl ml-2 mt-2" />
+                    <div className="flex items-center gap-3 ml-3">
+                      <input
+                        ref={inputRef}
+                        type="text"
+                        value={shareUrl}
+                        readOnly
+                        className="flex-1 text-sm border-2 border-dashed border-gray-300 rounded-lg px-3 py-2 focus:outline-none"
+                      />
+
+                      <div className="relative flex items-center">
+                        <TbCopyCheck
+                          onClick={handleCopyClick}
+                          className="text-2xl cursor-pointer text-gray-700  transition-colors duration-200"
+                        />
+
+                        <span
+                          className={`absolute -bottom-2 left-1/2 -translate-x-1/2 whitespace-nowrap
+                        text-xs text-green-600 font-medium
+                        transition-all duration-300 ease-out -mb-2
+                        ${
+                          copied
+                            ? "opacity-100 translate-y-0"
+                            : "opacity-0 translate-y-1 pointer-events-none "
+                        }`}
+                        >
+                          Copied 
+                        </span>
+                      </div>
+
+                      <CiShare2 className="text-2xl cursor-pointer text-gray-700 hover:text-blue-600 transition-colors duration-200 " />
+                    </div>
+
+                    {/* <CiShare2 className="text-xl ml-2 mt-2 items-cente font-bold" /> */}
                   </div>
 
-                  <div className="flex gap-3 justify-center">
-                    <FacebookShareButton url={shareUrl}>
-                      <FacebookIcon size={40} round />
-                    </FacebookShareButton>
+                  <div className="flex gap-6 justify-center mt-3">
+                    {/* <FacebookShareButton url={shareUrl}> */}
+                    <FacebookIcon size={40} round className="cursor-pointer" />
+                    {/* </FacebookShareButton> */}
 
-                    <LinkedinShareButton url={shareUrl}>
-                      <LinkedinIcon size={40} round />
-                    </LinkedinShareButton>
+                    {/* <LinkedinShareButton url={shareUrl}> */}
+                    <LinkedinIcon size={40} round />
+                    {/* </LinkedinShareButton> */}
 
                     <WhatsappShareButton url={shareUrl}>
                       <WhatsappIcon size={40} round />
                     </WhatsappShareButton>
 
-                    <TwitterShareButton url={shareUrl}>
-                      <TwitterIcon size={40} round />
-                    </TwitterShareButton>
+                    {/* <TwitterShareButton url={shareUrl}> */}
+                    <TwitterIcon size={40} round />
+                    {/* </TwitterShareButton> */}
 
-                    <EmailShareButton url={shareUrl}>
-                      <EmailIcon size={40} round />
-                    </EmailShareButton>
+                    {/* <EmailShareButton url={shareUrl}> */}
+                    <EmailIcon size={40} round />
+                    {/* </EmailShareButton> */}
                   </div>
                 </div>
+
+
+
               </div>
             )}
+
+
+
             <button
               onClick={handleDownload}
               className="flex border-2 px-8 rounded mb-4 hover:bg-gray-100 border-gray-500"
