@@ -5,15 +5,9 @@ import MyFlashCards from "../Pages/MyFlashCards";
 import imageCompression from "browser-image-compression";
 import { AiTwotoneDelete } from "react-icons/ai";
 import { FaRegEdit } from "react-icons/fa";
-import { useDispatch , useSelector} from "react-redux";
-import {
-  addTerm,
-  updateTerm,
-  deleteTerm,
-} from "../Redux/FlaceCardSlice";
+import { useDispatch, useSelector } from "react-redux";
+import { addTerm, updateTerm, deleteTerm } from "../Redux/FlaceCardSlice";
 import Swal from "sweetalert2";
-
-
 
 // Yup validation schema for the Term / Definition form
 const validationSchema = Yup.object({
@@ -36,11 +30,8 @@ const Terms = ({
   setActiveTab,
   groupImage,
 }) => {
-
   const dispatch = useDispatch();
   const cards = useSelector((state) => state.flashcards.cards);
-
-
 
   // const [cards, setCards] = useState([]);
   const [image, setImage] = useState(null);
@@ -98,7 +89,10 @@ const Terms = ({
 
   const createCardsfunction = () => {
     if (!createGroup || !AddDescription) {
-      showBanner("error", "Please fill all required fields (group name and description).");
+      showBanner(
+        "error",
+        "Please fill all required fields (group name and description).",
+      );
       return;
     }
 
@@ -167,53 +161,52 @@ const Terms = ({
   //   },
   // });
 
-
   const formik = useFormik({
-  initialValues: {
-    term: "",
-    definition: "",
-  },
-  validationSchema,
-  onSubmit: (values, { resetForm }) => {
-    const trimmedTerm = values.term.trim();
-    const trimmedDefinition = values.definition.trim();
+    initialValues: {
+      term: "",
+      definition: "",
+    },
+    validationSchema,
+    onSubmit: (values, { resetForm }) => {
+      const trimmedTerm = values.term.trim();
+      const trimmedDefinition = values.definition.trim();
 
-    // EDIT MODE
-    if (editIndex !== null) {
+      // EDIT MODE
+      if (editIndex !== null) {
+        dispatch(
+          updateTerm({
+            index: editIndex,
+            data: {
+              term: trimmedTerm,
+              definition: trimmedDefinition,
+              image,
+            },
+          }),
+        );
+        showBanner("success", "Term updated successfully!");
+        resetForm();
+        resetImageAndEditState();
+        return;
+      }
+
+      // ADD MODE
+      if (cards.length >= 5) {
+        showBanner("error", "You can add a maximum of 5 terms.");
+        return;
+      }
+
       dispatch(
-        updateTerm({
-          index: editIndex,
-          data: {
-            term: trimmedTerm,
-            definition: trimmedDefinition,
-            image,
-          },
-        })
+        addTerm({
+          term: trimmedTerm,
+          definition: trimmedDefinition,
+          image,
+        }),
       );
-      showBanner("success", "Term updated successfully!");
+      showBanner("success", "Term added successfully!");
       resetForm();
       resetImageAndEditState();
-      return;
-    }
-
-    // ADD MODE
-    if (cards.length >= 5) {
-      showBanner("error", "You can add a maximum of 5 terms.");
-      return;
-    }
-
-    dispatch(
-      addTerm({
-        term: trimmedTerm,
-        definition: trimmedDefinition,
-        image,
-      })
-    );
-    showBanner("success", "Term added successfully!");
-    resetForm();
-    resetImageAndEditState();
-  },
-});
+    },
+  });
 
   const handleCancelEdit = () => {
     formik.resetForm();
@@ -230,38 +223,38 @@ const Terms = ({
     window.scrollTo({ top: document.body.scrollHeight, behavior: "smooth" });
   };
 
-const DeleteTerms = async(index) => {
-  // const confirmDelete = window.confirm(
-  //   "Are you sure you want to delete this term22222?"
-  // );
+  const DeleteTerms = async (index) => {
+    // const confirmDelete = window.confirm(
+    //   "Are you sure you want to delete this term22222?"
+    // );
 
-  // if (!confirmDelete) return;
+    // if (!confirmDelete) return;
 
-  const result = await Swal.fire({
-    title: "Delete Term?",
-    text: "Are you sure you want to delete this term?",
-    icon: "warning",
-    showCancelButton: true,
-    confirmButtonColor: "#ef4444",
-    cancelButtonColor: "#6b7280",
-    confirmButtonText: "Yes, Delete",
-    cancelButtonText: "Cancel",
-  });
+    const result = await Swal.fire({
+      title: "Delete Term?",
+      text: "Are you sure you want to delete this term?",
+      icon: "warning",
+      showCancelButton: true,
+      confirmButtonColor: "#ef4444",
+      cancelButtonColor: "#6b7280",
+      confirmButtonText: "Yes, Delete",
+      cancelButtonText: "Cancel",
+    });
 
-  if (!result.isConfirmed) return;
+    if (!result.isConfirmed) return;
 
-  dispatch(deleteTerm(index));
+    dispatch(deleteTerm(index));
 
-  if (editIndex === index) {
-    formik.resetForm();
-    resetImageAndEditState();
-  }
+    if (editIndex === index) {
+      formik.resetForm();
+      resetImageAndEditState();
+    }
 
-  showBanner("success", "Term deleted successfully");
-};
+    showBanner("success", "Term deleted successfully");
+  };
 
   return (
-    <div className="mb-5 bg-red-50 min-h-screen px-3 sm:px-6 py-4">
+    <div className="mb-5 bg-red-50 min-h-screen">
       {banner && (
         <div
           className={`mb-4 rounded-lg px-4 py-3 text-sm font-medium shadow-sm ${
@@ -276,54 +269,57 @@ const DeleteTerms = async(index) => {
       )}
 
       <div className="bg-white border-2 rounded-lg p-4 sm:p-6">
-        <div className="space-y-4 mb-6">
+        <div className="space-y-4 mb-6 ">
           {cards.map((card, index) => (
             <div
               key={index}
-              className={`flex flex-col sm:flex-row justify-between sm:items-center w-full gap-4 border rounded-lg p-4 sm:p-5 bg-gray-50 ${
+              className={`flex flex-col md:flex-row items-stretch gap-6 border border-gray-300 rounded-lg p-5 bg-gray-50 ${
                 editIndex === index ? "ring-2 ring-blue-400" : ""
               }`}
             >
-              <div className="flex flex-col sm:flex-row gap-4 sm:gap-10 flex-1">
-                <div className="flex flex-col w-full sm:w-32">
-                  <label className="text-xs text-gray-400 mb-2">Term</label>
-                  <div className="border border-gray-300 rounded px-2 py-1 text-sm break-words">
-                    {card.term}
+              {/* Term */}
+              <div className="flex-1 flex flex-col">
+                <label className="flex items-center gap-2 text-xs text-gray-500 mb-2 font-medium">
+                  <div className="h-7 w-7 rounded-full bg-red-600 flex items-center justify-center text-white text-sm font-semibold shrink-0">
+                    {index + 1}
                   </div>
+                  Term
+                </label>
+                <div className="border border-gray-300 rounded-md p-4 min-h-[50px] flex items-center break-words bg-white">
+                  {card.term}
                 </div>
-
-                <div className="flex flex-col flex-1">
-                  <label className="text-xs text-gray-400 mb-2">
-                    Definition
-                  </label>
-                  <div className="border border-gray-300 rounded p-2 min-h-[60px] sm:min-h-[90px] text-sm break-words">
-                    {card.definition}
-                  </div>
+              </div>
+              <div className="flex-1 flex flex-col">
+                <label className="text-xs text-gray-500 mb-2 font-medium">
+                  Definition
+                </label>
+                <div className="border border-gray-300 rounded-md p-2 min-h-[80px] break-words bg-white">
+                  {card.definition}
                 </div>
               </div>
 
-              <div className="flex justify-center sm:justify-start items-center gap-4 sm:ml-6">
+              {/* Image + Actions (grouped together) */}
+              <div className="  flex items-center justify-center gap-3">
                 {card.image ? (
                   <img
                     src={card.image}
-                    alt=""
-                    className="w-16 h-16 sm:w-20 sm:h-20 rounded-xl object-cover"
+                    alt="Preview"
+                    className="w-24 h-20 rounded-lg object-cover "
                   />
                 ) : (
-                  <div className="w-16 h-16 sm:w-20 sm:h-20 border rounded flex items-center justify-center text-gray-400 text-xs text-center">
+                  <div className="w-24 h-20 border rounded-lg flex items-center justify-center text-xs text-gray-400">
                     No Image
                   </div>
                 )}
-                <div className="flex flex-col gap-3">
-                  <AiTwotoneDelete
-                    onClick={() => DeleteTerms(index)}
-                    className="text-xl text-red-500 cursor-pointer hover:text-red-700"
-                    aria-label="Delete term"
-                  />
+
+                <div className="flex flex-col gap-4">
                   <FaRegEdit
                     onClick={() => EditTerms(index)}
                     className="text-xl text-blue-500 cursor-pointer hover:text-blue-700"
-                    aria-label="Edit term"
+                  />
+                  <AiTwotoneDelete
+                    onClick={() => DeleteTerms(index)}
+                    className="text-xl text-red-500 cursor-pointer hover:text-red-700"
                   />
                 </div>
               </div>
@@ -331,19 +327,23 @@ const DeleteTerms = async(index) => {
           ))}
         </div>
 
-        <div className="border border-blue-300 my-4"></div>
+        <div className=" my-4 "></div>
 
         {editIndex !== null && (
           <div className="mb-4 text-sm font-semibold text-blue-600">
-            Editing Term #{editIndex + 1} — make your changes and click
-            "Update Term" below.
+            Editing Termm #{editIndex + 1} — make your changes and click "Update
+            Term" in below.
           </div>
         )}
 
-        <form onSubmit={formik.handleSubmit} noValidate>
-          <div className="flex flex-col sm:flex-row gap-6 flex-wrap">
-            <div className="flex flex-col gap-2 w-full sm:w-60">
-              <label htmlFor="term" className="font-bold">
+        <form onSubmit={formik.handleSubmit}>
+          <div className="flex flex-col sm:flex-row gap-6 p-4">
+            <div className="h-7 w-7 rounded-full bg-red-600 flex items-center justify-center text-white text-sm font-semibold">
+              {/* {index + 1} */}1
+            </div>{" "}
+            {/* Term */}
+            <div className="flex flex-col gap-2 flex-1">
+              <label htmlFor="term" className="font-bold flex">
                 Enter Term <span className="text-red-500">*</span>
               </label>
               <input
@@ -360,12 +360,9 @@ const DeleteTerms = async(index) => {
                     : "border-gray-300"
                 }`}
               />
-              {formik.touched.term && formik.errors.term && (
-                <p className="text-red-500 text-xs">{formik.errors.term}</p>
-              )}
             </div>
-
-            <div className="flex flex-col gap-2 w-full sm:w-60">
+            {/* Definition */}
+            <div className="flex flex-col gap-2 flex-1">
               <label htmlFor="definition" className="font-bold">
                 Enter Definition <span className="text-red-500">*</span>
               </label>
@@ -383,33 +380,26 @@ const DeleteTerms = async(index) => {
                     : "border-gray-300"
                 }`}
               />
-              {formik.touched.definition && formik.errors.definition && (
-                <p className="text-red-500 text-xs">
-                  {formik.errors.definition}
-                </p>
-              )}
             </div>
-
-            {/* Image */}
-            <div className="flex flex-col gap-2 w-full sm:w-auto">
+            {/* Upload Image */}
+            <div className="flex flex-col gap-2 flex-1 ">
               <label htmlFor="imageInput" className="font-bold">
                 Upload Image
               </label>
+
               <input
                 id="imageInput"
                 type="file"
                 accept="image/*"
                 onChange={handleImageChange}
-                className="text-sm"
+                className=" rounded p-2 w-full border-blue-600 border-[2px]"
               />
-              {imageError && (
-                <p className="text-red-500 text-xs">{imageError}</p>
-              )}
+
               {image && (
                 <img
                   src={image}
                   alt="preview"
-                  className="w-16 h-16 rounded object-cover mt-1"
+                  className="w-16 h-16 rounded object-cover"
                 />
               )}
             </div>
