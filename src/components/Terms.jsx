@@ -6,7 +6,12 @@ import imageCompression from "browser-image-compression";
 import { AiTwotoneDelete } from "react-icons/ai";
 import { FaRegEdit } from "react-icons/fa";
 import { useDispatch, useSelector } from "react-redux";
-import { addTerm, updateTerm, deleteTerm } from "../Redux/FlaceCardSlice";
+import {
+  addTerm,
+  updateTerm,
+  deleteTerm,
+  clearTerms,
+} from "../Redux/FlaceCardSlice";
 import Swal from "sweetalert2";
 
 // Yup validation schema for the Term / Definition form
@@ -26,9 +31,12 @@ const validationSchema = Yup.object({
 const Terms = ({
   createGroup,
   AddDescription,
+  groupImage,
+  setCreateGroup,
+  setAddDescription,
+  setGroupImage,
   setFlashCardData,
   setActiveTab,
-  groupImage,
 }) => {
   const dispatch = useDispatch();
   const cards = useSelector((state) => state.flashcards.cards);
@@ -108,6 +116,18 @@ const Terms = ({
       groupImage,
     };
     setFlashCardData((prev) => [...prev, data]);
+    dispatch(clearTerms());
+
+    formik.resetForm();
+
+    resetImageAndEditState();
+
+    //  resetImageAndEditState();
+
+    // Clear parent inputs
+    setCreateGroup("");
+    setAddDescription("");
+    setGroupImage(null);
     setActiveTab("myFlashCards");
   };
 
@@ -278,9 +298,9 @@ const Terms = ({
               }`}
             >
               {/* Term */}
-              <div className="flex-1 flex flex-col">
-                <label className="flex items-center gap-2 text-xs text-gray-500 mb-2 font-medium">
-                  <div className="h-7 w-7 rounded-full bg-red-600 flex items-center justify-center text-white text-sm font-semibold shrink-0">
+              <div className="flex-1 flex flex-col  ">
+                <label className=" flex text-xs text-gray-500 mb-2 font-medium">
+                  <div className="h-7 w-7 rounded-full bg-red-600 flex items-center justify-center text-white text-sm font-semibold">
                     {index + 1}
                   </div>
                   Term
@@ -289,6 +309,7 @@ const Terms = ({
                   {card.term}
                 </div>
               </div>
+
               <div className="flex-1 flex flex-col">
                 <label className="text-xs text-gray-500 mb-2 font-medium">
                   Definition
@@ -313,13 +334,13 @@ const Terms = ({
                 )}
 
                 <div className="flex flex-col gap-4">
-                  <FaRegEdit
-                    onClick={() => EditTerms(index)}
-                    className="text-xl text-blue-500 cursor-pointer hover:text-blue-700"
-                  />
                   <AiTwotoneDelete
                     onClick={() => DeleteTerms(index)}
                     className="text-xl text-red-500 cursor-pointer hover:text-red-700"
+                  />
+                  <FaRegEdit
+                    onClick={() => EditTerms(index)}
+                    className="text-xl text-blue-500 cursor-pointer hover:text-blue-700"
                   />
                 </div>
               </div>
@@ -360,6 +381,9 @@ const Terms = ({
                     : "border-gray-300"
                 }`}
               />
+              {formik.touched.term && formik.errors.term && (
+                <p className="text-red-500 text-sm">{formik.errors.term}</p>
+              )}
             </div>
             {/* Definition */}
             <div className="flex flex-col gap-2 flex-1">
@@ -380,6 +404,12 @@ const Terms = ({
                     : "border-gray-300"
                 }`}
               />
+
+              {formik.touched.definition && formik.errors.definition && (
+                <p className="text-red-500 text-sm">
+                  {formik.errors.definition}
+                </p>
+              )}
             </div>
             {/* Upload Image */}
             <div className="flex flex-col gap-2 flex-1 ">

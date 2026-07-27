@@ -41,6 +41,7 @@ const handleImageChange = async (e) => {
     };
 
     reader.readAsDataURL(file);
+
   // } catch (err) {
   //   console.log(err);
   // }
@@ -138,12 +139,17 @@ const handleImageChange = async (e) => {
                 groupImage={groupImage}
               /> */}
               <Terms
-                createGroup={createGroup}
-                AddDescription={AddDescription}
-                groupImage={groupImage}
-                setFlashCardData={setFlashCardData}
-                setActiveTab={setActiveTab}
-              />
+  createGroup={createGroup}
+  AddDescription={AddDescription}
+  groupImage={groupImage}
+
+  setCreateGroup={setCreateGroup}
+  setAddDescription={setAddDescription}
+  setGroupImage={setGroupImage}
+
+  setFlashCardData={setFlashCardData}
+  setActiveTab={setActiveTab}
+/>
             </>
           )}
         </div>
