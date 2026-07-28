@@ -360,7 +360,7 @@ const Terms = ({
         <form onSubmit={formik.handleSubmit}>
           <div className="flex flex-col sm:flex-row gap-6 p-4">
             <div className="h-7 w-7 rounded-full bg-red-600 flex items-center justify-center text-white text-sm font-semibold">
-              {/* {index + 1} */}1
+               {editIndex !== null ? editIndex + 1 : cards.length + 1}
             </div>{" "}
             {/* Term */}
             <div className="flex flex-col gap-2 flex-1">
